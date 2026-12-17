@@ -40,22 +40,10 @@
   <meta name="citation_technical_report_institution" content="COWARobot Co. Ltd">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.11550">
 
-  <meta name="theme-color" content="#0f766e">
-  <meta name="msapplication-TileColor" content="#0f766e">
+  <meta name="theme-color" content="#ffffff">
 
   <title>The DAWN of World-Action Interactive Models | COWARobot</title>
   <link rel="canonical" href="https://coowai.github.io/DAWN/">
-
-  <link rel="icon" type="image/x-icon" href="../static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="../static/images/favicon.ico">
-
-  <link rel="stylesheet" href="../static/css/bulma.min.css">
-  <link rel="stylesheet" href="../static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="../static/css/index.css?v=20260806-series">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script defer src="../static/js/fontawesome.all.min.js"></script>
-  <script defer src="../static/js/index.js?v=20260806-series"></script>
 
   <script type="application/ld+json">
   {
@@ -82,570 +70,269 @@
     "isAccessibleForFree": true
   }
   </script>
+  <link rel="icon" type="image/svg+xml" href="../static/images/cowa.svg">
+  <link rel="apple-touch-icon" href="../static/images/favicon.ico">
+  <link rel="preload" href="../static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/index.css?v=20261217">
+  <script defer src="../static/js/index.js?v=20261217"></script>
 </head>
-<body>
-  <nav class="series-nav" aria-label="COWARobot research series">
-    <a class="series-brand" href="../">COWARobot Research</a>
-    <div class="series-links">
-      <a class="is-active" href="./">DAWN</a>
-      <a href="../RISE/">RISE</a>
-    </div>
-  </nav>
-
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+<body class="report dawn" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-inner" aria-label="Main navigation">
+      <a class="brand" href="../">
+        <img src="../static/images/cowa.svg" alt="" width="38" height="33">
+        <span>COWARobot <span class="wordmark-light">Research</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <a href="./" aria-current="page">DAWN</a>
+        <a href="../RISE/">RISE</a>
+        <a class="github-link" href="https://github.com/COOWAI" target="_blank" rel="noopener noreferrer" aria-label="COOWAI on GitHub">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> <span>GitHub</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
 
   <main id="main-content">
-    <section class="hero publication-header">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <p class="publication-venue">Technical Report · May 11, 2026</p>
-              <h1 class="title is-1 publication-title">The DAWN of World-Action Interactive Models</h1>
-
-              <div class="is-size-5 publication-authors">
-                <span class="author-block">Hongbo Lu<sup>1,2,*</sup>,</span>
-                <span class="author-block">Liang Yao<sup>1,*</sup>,</span>
-                <span class="author-block">Chenghao He<sup>1,*</sup>,</span>
-                <span class="author-block">Haoyu Wang<sup>1,*</sup>,</span>
-                <span class="author-block">Xiang Gu<sup>3</sup>,</span>
-                <span class="author-block">Xianfei Li<sup>1,2</sup>,</span>
-                <span class="author-block">Wenlong Liao<sup>1,†</sup>,</span>
-                <span class="author-block">Tao He<sup>1</sup>,</span>
-                <span class="author-block">Pai Peng<sup>1,†,‡</sup></span>
-              </div>
-
-              <div class="is-size-5 publication-authors publication-affiliations">
-                <span class="author-block"><sup>1</sup>COWARobot Co. Ltd</span>
-                <span class="author-block"><sup>2</sup>Shanghai Jiao Tong University</span>
-                <span class="author-block"><sup>3</sup>Hohai University</span>
-                <span class="eql-cntrb"><small><br><sup>*</sup>Equal Contribution · <sup>†</sup>Corresponding Author · <sup>‡</sup>Project Lead</small></span>
-                <span class="eql-cntrb"><small><br>Correspondence: volans.liao@cowarobot.com, pengpai@cowarobot.com</small></span>
-              </div>
-
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2605.11550" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-alt"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/COOWAI/DAWN" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-quote-right"></i></span>
-                    <span>BibTeX</span>
-                  </a>
-                </span>
-              </div>
-            </div>
-          </div>
+    <header class="report-cover">
+      <img class="cover-photo" src="../static/images/dawn-cover.webp" alt="" width="1983" height="793" fetchpriority="high">
+      <div class="wrap">
+        <p class="venue">Technical Report <span aria-hidden="true">·</span> May 11, 2026</p>
+        <h1>The DAWN of <span class="nowrap">World-Action</span> Interactive Models</h1>
+        <div class="resources">
+          <a href="https://arxiv.org/abs/2605.11550" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h6.5L16 6.5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 2v5h5M7.5 10.5h5M7.5 14h3.5"/></svg> arXiv</a>
+          <a href="https://github.com/COOWAI/DAWN" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> Code</a>
+          <a href="#BibTeX"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5H2.8v5h4.7V6.5ZM7.5 11.5c0 2.8-1.5 4-3.5 4.7m13.2-9.7h-4.7v5h4.7V6.5Zm0 5c0 2.8-1.5 4-3.5 4.7"/></svg> BibTeX</a>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="section paper-figure-section">
-      <div class="container is-max-desktop">
-        <figure class="paper-figure">
-          <img src="../static/images/waim_concept.png" alt="From WAMs to WAIM concept diagram" loading="eager">
-          <figcaption>Figure 1. From WAMs to WAIM: world and action are coupled during inference.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>
-                A plausible scene evolution depends on the maneuver being considered, while a good maneuver depends on how the scene may evolve. Existing World Action Models (WAMs) largely miss this reciprocity, treating world prediction and action generation as either isolated parallel branches or rigid predict-then-plan pipelines.
-              </p>
-              <p>
-                DAWN formalizes this perspective as World-Action Interactive Models (WAIMs) and instantiates it for autonomous driving as a compact latent generative model. It couples a World Predictor with a World-Conditioned Action Denoiser: the predicted world hypothesis conditions action denoising, while the denoised action hypothesis is fed back to update world prediction, recursively refining both during inference.
-              </p>
-              <p>
-                Rather than eliminating test-time world evolution or rolling out the full future in pixel space, DAWN performs short explicit latent rollout to support long-horizon trajectory generation in complex interactive scenes. Experiments show strong planning performance and favorable safety-related results across multiple autonomous driving benchmarks.
-              </p>
-            </div>
-          </div>
+    <div class="wrap report-layout">
+      <nav class="contents" aria-label="On this page">
+        <p class="toc-heading">On this page</p>
+        <div class="toc-links">
+          <a href="#authors">Authors</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#core-idea">Core idea</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#analysis">Interaction rounds</a>
+          <a href="#qualitative">Qualitative results</a>
+          <a href="#BibTeX">BibTeX</a>
         </div>
-      </div>
-    </section>
+      </nav>
 
-    <section class="section">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column">
-            <h2 class="title is-3">Core Idea</h2>
-            <div class="content">
-              <p>
-                DAWN argues that useful world-action models should not merely represent world and action together. They should let the two hypotheses co-evolve during inference: the current world hypothesis refines the action hypothesis, and the emerging action hypothesis revises the predicted world evolution.
-              </p>
-            </div>
-            <div class="feature-grid">
-              <div class="feature-card">
-                <h3>WAIM Formulation</h3>
-                <p>Future world states and future actions are inferred as coupled variables instead of independent outputs or fixed pipeline stages.</p>
-              </div>
-              <div class="feature-card">
-                <h3>Latent Rollout</h3>
-                <p>DAWN uses a short semantic latent rollout rather than expensive pixel-space future rendering.</p>
-              </div>
-              <div class="feature-card">
-                <h3>Recursive Refinement</h3>
-                <p>A World Predictor and World-Conditioned Action Denoiser repeatedly update each other to form a coherent future-action pair.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3">Method</h2>
-        <div class="columns is-variable is-5">
-          <div class="column">
-            <div class="content">
-              <h3 class="title is-5">Architecture</h3>
-              <p>
-                DAWN contains a Student Vision-Encoder, a training-time Teacher Vision-Encoder, an Auto-Encoder Resampler, a World Predictor, a World-Conditioned Action Denoiser, and a lightweight Action Head. The implementation uses V-JEPA 2 Large as the vision backbone and compresses dense visual tokens into compact latent world tokens.
-              </p>
-            </div>
-          </div>
-          <div class="column">
-            <div class="content">
-              <h3 class="title is-5">Inference</h3>
-              <p>
-                At inference time, the teacher branch is removed. DAWN encodes the current observation into latent context, produces an initial action hypothesis, alternates between short latent world rollout and action denoising, and finally decodes the refined action state into a trajectory.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="content">
-          <h3 class="title is-5">Training Recipe</h3>
-          <p>
-            The report describes four stages: large-scale driving video pretraining, Auto-Encoder Resampler training, World Predictor training on downstream datasets, and joint world-action training where action proposal and interactive refinement share denoiser weights.
+      <div class="report-content">
+        <section id="authors" class="report-section">
+          <h2>Authors</h2>
+          <p class="authors">
+            <span class="author-block">Hongbo Lu<sup>1,2,*</sup>,</span>
+            <span class="author-block">Liang Yao<sup>1,*</sup>,</span>
+            <span class="author-block">Chenghao He<sup>1,*</sup>,</span>
+            <span class="author-block">Haoyu Wang<sup>1,*</sup>,</span>
+            <span class="author-block">Xiang Gu<sup>3</sup>,</span>
+            <span class="author-block">Xianfei Li<sup>1,2</sup>,</span>
+            <span class="author-block">Wenlong Liao<sup>1,†</sup>,</span>
+            <span class="author-block">Tao He<sup>1</sup>,</span>
+            <span class="author-block">Pai Peng<sup>1,†,‡</sup></span>
           </p>
-        </div>
-        <figure class="paper-figure">
-          <img src="../static/images/dawn_overview.png" alt="Overview of DAWN architecture" loading="lazy">
-          <figcaption>Figure 2. DAWN architecture with latent world prediction and world-conditioned action denoising.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section results-section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3">Results</h2>
-        <div class="metric-grid columns is-variable is-4">
-          <div class="metric-card column box">
-            <span class="metric-value">89.1</span>
-            <span class="metric-label">NAVSIM v1 PDMS</span>
-            <p>Best overall perception-free PDMS reported in the report, with strong NC, ego progress, and time-to-collision scores.</p>
-          </div>
-          <div class="metric-card column box">
-            <span class="metric-value">0.33 m</span>
-            <span class="metric-label">nuScenes Avg. L2</span>
-            <p>Lowest average L2 trajectory error among compared methods, improving mid- and long-horizon accuracy.</p>
-          </div>
-          <div class="metric-card column box">
-            <span class="metric-value">0.11%</span>
-            <span class="metric-label">nuScenes Avg. Collision</span>
-            <p>Best average collision rate, showing improved planning accuracy without sacrificing safety-related behavior.</p>
-          </div>
-        </div>
-        <div class="content result-summary">
-          <p>
-            Component ablations show that interactive world-action updates improve PDMS from 85.2 to 87.9 in the lower-resolution setting. Removing either World→Action or Action→World coupling weakens the model, supporting the report's central WAIM principle that world evolution and action generation should mutually constrain each other.
+          <p class="affiliations">
+            <span class="author-block"><sup>1</sup>COWARobot Co. Ltd</span>
+            <span class="author-block"><sup>2</sup>Shanghai Jiao Tong University</span>
+            <span class="author-block"><sup>3</sup>Hohai University</span>
           </p>
-        </div>
+          <p class="author-notes"><sup>*</sup>Equal Contribution · <sup>†</sup>Corresponding Author · <sup>‡</sup>Project Lead</p>
+          <p class="contact">Correspondence: <a href="mailto:volans.liao@cowarobot.com">volans.liao@cowarobot.com</a>, <a href="mailto:pengpai@cowarobot.com">pengpai@cowarobot.com</a></p>
+        </section>
 
-        <div class="table-block">
-          <h3 class="title is-5">NAVSIM v1 Benchmark</h3>
-          <div class="table-scroll table-container">
-            <table class="results-table table is-fullwidth is-striped is-hoverable">
-              <thead>
-                <tr>
-                  <th>Type</th>
-                  <th>Method</th>
-                  <th>Inputs</th>
-                  <th>NC ↑</th>
-                  <th>DAC ↑</th>
-                  <th>EP ↑</th>
-                  <th>C ↑</th>
-                  <th>TTC ↑</th>
-                  <th>PDMS ↑</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>Transfuser</td>
-                  <td>C &amp; L</td>
-                  <td>97.7</td>
-                  <td>92.8</td>
-                  <td>79.2</td>
-                  <td>100</td>
-                  <td>92.8</td>
-                  <td>84.0</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>Hydra-MDP</td>
-                  <td>C &amp; L</td>
-                  <td>98.4</td>
-                  <td>97.7</td>
-                  <td>85.0</td>
-                  <td>100</td>
-                  <td>94.5</td>
-                  <td>89.9</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>Hydra-MDP++</td>
-                  <td>C &amp; L</td>
-                  <td>97.6</td>
-                  <td>96.0</td>
-                  <td>80.4</td>
-                  <td>100</td>
-                  <td>93.1</td>
-                  <td>86.6</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>DiffusionDrive</td>
-                  <td>C &amp; L</td>
-                  <td>98.2</td>
-                  <td>96.2</td>
-                  <td>82.2</td>
-                  <td>100</td>
-                  <td>94.7</td>
-                  <td>88.1</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>GoalFlow</td>
-                  <td>C &amp; L</td>
-                  <td>98.4</td>
-                  <td>98.3</td>
-                  <td>85.0</td>
-                  <td>100</td>
-                  <td>94.6</td>
-                  <td>90.3</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>DriveDPO</td>
-                  <td>C &amp; L</td>
-                  <td>98.5</td>
-                  <td>98.1</td>
-                  <td>84.3</td>
-                  <td>100</td>
-                  <td>94.8</td>
-                  <td>90.0</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>iPad</td>
-                  <td>Camera</td>
-                  <td>99.2</td>
-                  <td>97.4</td>
-                  <td>87.8</td>
-                  <td>99.7</td>
-                  <td>96.3</td>
-                  <td>91.7</td>
-                </tr>
-                <tr>
-                  <td>Perception-based</td>
-                  <td>DriveSuprim</td>
-                  <td>Camera</td>
-                  <td>98.6</td>
-                  <td>98.6</td>
-                  <td>91.3</td>
-                  <td>100</td>
-                  <td>95.5</td>
-                  <td>93.5</td>
-                </tr>
-                <tr>
-                  <td>Perception-free</td>
-                  <td>LAW</td>
-                  <td>C &amp; L</td>
-                  <td>97.4</td>
-                  <td>93.3</td>
-                  <td>78.8</td>
-                  <td>100</td>
-                  <td>91.9</td>
-                  <td>83.8</td>
-                </tr>
-                <tr>
-                  <td>Perception-free</td>
-                  <td>World4Drive</td>
-                  <td>C &amp; L</td>
-                  <td>97.4</td>
-                  <td>94.3</td>
-                  <td>79.9</td>
-                  <td>100</td>
-                  <td>92.8</td>
-                  <td>85.1</td>
-                </tr>
-                <tr>
-                  <td>Perception-free</td>
-                  <td>Epona</td>
-                  <td>Camera</td>
-                  <td>97.9</td>
-                  <td>95.1</td>
-                  <td>80.4</td>
-                  <td>99.9</td>
-                  <td>93.8</td>
-                  <td>86.2</td>
-                </tr>
-                <tr>
-                  <td>Perception-free</td>
-                  <td>Drive-JEPA</td>
-                  <td>Camera</td>
-                  <td>98.7</td>
-                  <td>96.2</td>
-                  <td>82.9</td>
-                  <td>100</td>
-                  <td>95.5</td>
-                  <td>89.0</td>
-                </tr>
-                <tr>
-                  <td>Perception-free</td>
-                  <td>DAWN* (Ours)</td>
-                  <td>Camera</td>
-                  <td>98.2</td>
-                  <td>95.8</td>
-                  <td>84.2</td>
-                  <td>100</td>
-                  <td>95.8</td>
-                  <td>87.9</td>
-                </tr>
-                <tr class="ours-row">
-                  <td>Perception-free</td>
-                  <td>DAWN (Ours)</td>
-                  <td>Camera</td>
-                  <td>98.7</td>
-                  <td>95.9</td>
-                  <td>84.3</td>
-                  <td>100</td>
-                  <td>96.0</td>
-                  <td>89.1</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note">DAWN* denotes the 256×256-resolution variant reported in the technical report.</p>
-        </div>
+        <section id="abstract" class="report-section">
+          <h2>Abstract</h2>
+          <p>A plausible scene evolution depends on the maneuver being considered, while a good maneuver depends on how the scene may evolve. Existing World Action Models (WAMs) largely miss this reciprocity, treating world prediction and action generation as either isolated parallel branches or rigid predict-then-plan pipelines.</p>
+          <p>DAWN formalizes this perspective as World-Action Interactive Models (WAIMs) and instantiates it for autonomous driving as a compact latent generative model. It couples a World Predictor with a World-Conditioned Action Denoiser: the predicted world hypothesis conditions action denoising, while the denoised action hypothesis is fed back to update world prediction, recursively refining both during inference.</p>
+          <p>Rather than eliminating test-time world evolution or rolling out the full future in pixel space, DAWN performs short explicit latent rollout to support long-horizon trajectory generation in complex interactive scenes. Experiments show strong planning performance and favorable safety-related results across multiple autonomous driving benchmarks.</p>
+          <figure class="paper-figure">
+            <a class="figure-link" href="../static/images/waim_concept.png" aria-label="Enlarge figure 1. From WAMs to WAIM concept diagram">
+              <img src="../static/images/waim_concept.png" width="4908" height="669" alt="From WAMs to WAIM concept diagram" loading="eager" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 1.</strong> From WAMs to WAIM: world and action are coupled during inference.</figcaption>
+          </figure>
+        </section>
 
-        <div class="table-block">
-          <h3 class="title is-5">nuScenes Benchmark</h3>
-          <div class="table-scroll table-container">
-            <table class="results-table table is-fullwidth is-striped is-hoverable">
-              <thead>
-                <tr>
-                  <th rowspan="2">Method</th>
-                  <th colspan="4">L2 (m) ↓</th>
-                  <th colspan="4">Collision Rate (%) ↓</th>
-                </tr>
-                <tr>
-                  <th>1s</th>
-                  <th>2s</th>
-                  <th>3s</th>
-                  <th>Avg.</th>
-                  <th>1s</th>
-                  <th>2s</th>
-                  <th>3s</th>
-                  <th>Avg.</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>ST-P3</td>
-                  <td>1.33</td>
-                  <td>2.11</td>
-                  <td>2.90</td>
-                  <td>2.11</td>
-                  <td>0.23</td>
-                  <td>0.62</td>
-                  <td>1.27</td>
-                  <td>0.71</td>
-                </tr>
-                <tr>
-                  <td>OccNet</td>
-                  <td>1.29</td>
-                  <td>2.13</td>
-                  <td>2.99</td>
-                  <td>2.13</td>
-                  <td>0.21</td>
-                  <td>0.59</td>
-                  <td>1.37</td>
-                  <td>0.72</td>
-                </tr>
-                <tr>
-                  <td>UniAD</td>
-                  <td>0.48</td>
-                  <td>0.96</td>
-                  <td>1.65</td>
-                  <td>1.03</td>
-                  <td>0.05</td>
-                  <td>0.17</td>
-                  <td>0.71</td>
-                  <td>0.31</td>
-                </tr>
-                <tr>
-                  <td>VAD</td>
-                  <td>0.41</td>
-                  <td>0.70</td>
-                  <td>1.05</td>
-                  <td>0.72</td>
-                  <td>0.07</td>
-                  <td>0.18</td>
-                  <td>0.43</td>
-                  <td>0.23</td>
-                </tr>
-                <tr>
-                  <td>PPAD</td>
-                  <td>0.31</td>
-                  <td>0.56</td>
-                  <td>0.87</td>
-                  <td>0.58</td>
-                  <td>0.08</td>
-                  <td>0.12</td>
-                  <td>0.38</td>
-                  <td>0.19</td>
-                </tr>
-                <tr>
-                  <td>GenAD</td>
-                  <td>0.28</td>
-                  <td>0.49</td>
-                  <td>0.78</td>
-                  <td>0.52</td>
-                  <td>0.08</td>
-                  <td>0.14</td>
-                  <td>0.34</td>
-                  <td>0.19</td>
-                </tr>
-                <tr>
-                  <td>BEV-Planner</td>
-                  <td>0.30</td>
-                  <td>0.52</td>
-                  <td>0.83</td>
-                  <td>0.55</td>
-                  <td>0.10</td>
-                  <td>0.37</td>
-                  <td>1.30</td>
-                  <td>0.59</td>
-                </tr>
-                <tr>
-                  <td>LAW</td>
-                  <td>0.26</td>
-                  <td>0.57</td>
-                  <td>1.01</td>
-                  <td>0.61</td>
-                  <td>0.14</td>
-                  <td>0.21</td>
-                  <td>0.54</td>
-                  <td>0.30</td>
-                </tr>
-                <tr>
-                  <td>World4Drive</td>
-                  <td>0.23</td>
-                  <td>0.47</td>
-                  <td>0.81</td>
-                  <td>0.50</td>
-                  <td>0.02</td>
-                  <td>0.12</td>
-                  <td>0.33</td>
-                  <td>0.16</td>
-                </tr>
-                <tr>
-                  <td>WorldRFT</td>
-                  <td>0.21</td>
-                  <td>0.44</td>
-                  <td>0.76</td>
-                  <td>0.47</td>
-                  <td>0.10</td>
-                  <td>0.11</td>
-                  <td>0.23</td>
-                  <td>0.15</td>
-                </tr>
-                <tr class="ours-row">
-                  <td>DAWN (Ours)</td>
-                  <td>0.17</td>
-                  <td>0.31</td>
-                  <td>0.52</td>
-                  <td>0.33</td>
-                  <td>0.00</td>
-                  <td>0.10</td>
-                  <td>0.23</td>
-                  <td>0.11</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <section id="core-idea" class="report-section">
+          <h2>Core Idea</h2>
+          <p>DAWN argues that useful world-action models should not merely represent world and action together. They should let the two hypotheses co-evolve during inference: the current world hypothesis refines the action hypothesis, and the emerging action hypothesis revises the predicted world evolution.</p>
+          <ol class="features">
+            <li>
+              <h3>WAIM Formulation</h3>
+              <p>Future world states and future actions are inferred as coupled variables instead of independent outputs or fixed pipeline stages.</p>
+            </li>
+            <li>
+              <h3>Latent Rollout</h3>
+              <p>DAWN uses a short semantic latent rollout rather than expensive pixel-space future rendering.</p>
+            </li>
+            <li>
+              <h3>Recursive Refinement</h3>
+              <p>A World Predictor and World-Conditioned Action Denoiser repeatedly update each other to form a coherent future-action pair.</p>
+            </li>
+          </ol>
+        </section>
 
-        <div class="columns is-variable is-5 result-figures">
-          <div class="column">
-            <figure class="paper-figure compact">
-              <img src="../static/images/interactive_rounds.png" alt="Effect of interactive rounds" loading="lazy">
-              <figcaption>Figure 3. Planning quality across different numbers of interactive rounds.</figcaption>
-            </figure>
-          </div>
-          <div class="column">
-            <figure class="paper-figure compact">
-              <img src="../static/images/qualitative_results.png" alt="Qualitative planning results" loading="lazy">
-              <figcaption>Figure 4. Qualitative planning results in representative driving scenarios.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
+        <section id="method" class="report-section">
+          <h2>Method</h2>
+          <h3>Architecture</h3>
+          <p>DAWN contains a Student Vision-Encoder, a training-time Teacher Vision-Encoder, an Auto-Encoder Resampler, a World Predictor, a World-Conditioned Action Denoiser, and a lightweight Action Head. The implementation uses V-JEPA 2 Large as the vision backbone and compresses dense visual tokens into compact latent world tokens.</p>
+          <h3>Inference</h3>
+          <p>At inference time, the teacher branch is removed. DAWN encodes the current observation into latent context, produces an initial action hypothesis, alternates between short latent world rollout and action denoising, and finally decodes the refined action state into a trajectory.</p>
+          <h3>Training Recipe</h3>
+          <p>The report describes four stages: large-scale driving video pretraining, Auto-Encoder Resampler training, World Predictor training on downstream datasets, and joint world-action training where action proposal and interactive refinement share denoiser weights.</p>
+          <figure class="paper-figure">
+            <a class="figure-link" href="../static/images/dawn_overview.png" aria-label="Enlarge figure 2. Overview of DAWN architecture">
+              <img src="../static/images/dawn_overview.png" width="3804" height="1439" alt="Overview of DAWN architecture" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 2.</strong> DAWN architecture with latent world prediction and world-conditioned action denoising.</figcaption>
+          </figure>
+        </section>
 
-    <section class="section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="bibtex-header">
-          <h2 class="title">BibTeX</h2>
-          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-            <i class="fas fa-copy"></i>
-            <span class="copy-text">Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"><code>@misc{lu2026dawn,
-      title={The DAWN of World-Action Interactive Models},
-      author={Hongbo Lu and Liang Yao and Chenghao He and Haoyu Wang and Xiang Gu and Xianfei Li and Wenlong Liao and Tao He and Pai Peng},
-      year={2026},
-      eprint={2605.11550},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2605.11550},
+        <section id="results" class="report-section">
+          <h2>Results</h2>
+          <dl class="metrics">
+            <div>
+              <dt>NAVSIM v1 PDMS</dt>
+              <dd class="score">89.1</dd>
+              <dd>Best overall perception-free PDMS reported in the report, with strong NC, ego progress, and time-to-collision scores.</dd>
+            </div>
+            <div>
+              <dt>nuScenes Avg. L2</dt>
+              <dd class="score">0.33 m</dd>
+              <dd>Lowest average L2 trajectory error among compared methods, improving mid- and long-horizon accuracy.</dd>
+            </div>
+            <div>
+              <dt>nuScenes Avg. Collision</dt>
+              <dd class="score">0.11%</dd>
+              <dd>Best average collision rate, showing improved planning accuracy without sacrificing safety-related behavior.</dd>
+            </div>
+          </dl>
+          <p>Component ablations show that interactive world-action updates improve PDMS from 85.2 to 87.9 in the lower-resolution setting. Removing either World→Action or Action→World coupling weakens the model, supporting the report's central WAIM principle that world evolution and action generation should mutually constrain each other.</p>
+          <div class="benchmarks">
+            <section class="benchmark" id="benchmark-1">
+              <h3>NAVSIM v1 Benchmark</h3>
+              <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM v1 Benchmark">
+                <table aria-label="NAVSIM v1 Benchmark">
+                  <thead>
+                    <tr><th>Type</th><th>Method</th><th>Inputs</th><th>NC ↑</th><th>DAC ↑</th><th>EP ↑</th><th>C ↑</th><th>TTC ↑</th><th>PDMS ↑</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Perception-based</td><td>Transfuser</td><td>C &amp; L</td><td>97.7</td><td>92.8</td><td>79.2</td><td>100</td><td>92.8</td><td>84.0</td></tr>
+                    <tr><td>Perception-based</td><td>Hydra-MDP</td><td>C &amp; L</td><td>98.4</td><td>97.7</td><td>85.0</td><td>100</td><td>94.5</td><td>89.9</td></tr>
+                    <tr><td>Perception-based</td><td>Hydra-MDP++</td><td>C &amp; L</td><td>97.6</td><td>96.0</td><td>80.4</td><td>100</td><td>93.1</td><td>86.6</td></tr>
+                    <tr><td>Perception-based</td><td>DiffusionDrive</td><td>C &amp; L</td><td>98.2</td><td>96.2</td><td>82.2</td><td>100</td><td>94.7</td><td>88.1</td></tr>
+                    <tr><td>Perception-based</td><td>GoalFlow</td><td>C &amp; L</td><td>98.4</td><td>98.3</td><td>85.0</td><td>100</td><td>94.6</td><td>90.3</td></tr>
+                    <tr><td>Perception-based</td><td>DriveDPO</td><td>C &amp; L</td><td>98.5</td><td>98.1</td><td>84.3</td><td>100</td><td>94.8</td><td>90.0</td></tr>
+                    <tr><td>Perception-based</td><td>iPad</td><td>Camera</td><td>99.2</td><td>97.4</td><td>87.8</td><td>99.7</td><td>96.3</td><td>91.7</td></tr>
+                    <tr><td>Perception-based</td><td>DriveSuprim</td><td>Camera</td><td>98.6</td><td>98.6</td><td>91.3</td><td>100</td><td>95.5</td><td>93.5</td></tr>
+                    <tr><td>Perception-free</td><td>LAW</td><td>C &amp; L</td><td>97.4</td><td>93.3</td><td>78.8</td><td>100</td><td>91.9</td><td>83.8</td></tr>
+                    <tr><td>Perception-free</td><td>World4Drive</td><td>C &amp; L</td><td>97.4</td><td>94.3</td><td>79.9</td><td>100</td><td>92.8</td><td>85.1</td></tr>
+                    <tr><td>Perception-free</td><td>Epona</td><td>Camera</td><td>97.9</td><td>95.1</td><td>80.4</td><td>99.9</td><td>93.8</td><td>86.2</td></tr>
+                    <tr><td>Perception-free</td><td>Drive-JEPA</td><td>Camera</td><td>98.7</td><td>96.2</td><td>82.9</td><td>100</td><td>95.5</td><td>89.0</td></tr>
+                    <tr><td>Perception-free</td><td>DAWN* (Ours)</td><td>Camera</td><td>98.2</td><td>95.8</td><td>84.2</td><td>100</td><td>95.8</td><td>87.9</td></tr>
+                    <tr class="ours-row"><td>Perception-free</td><td>DAWN (Ours)</td><td>Camera</td><td>98.7</td><td>95.9</td><td>84.3</td><td>100</td><td>96.0</td><td>89.1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">DAWN* denotes the 256×256-resolution variant reported in the technical report.</p>
+            </section>
+            <section class="benchmark" id="benchmark-2">
+              <h3>nuScenes Benchmark</h3>
+              <div class="table-scroll" role="region" tabindex="0" aria-label="nuScenes Benchmark">
+                <table aria-label="nuScenes Benchmark">
+                  <thead>
+                    <tr><th rowspan="2">Method</th><th colspan="4">L2 (m) ↓</th><th colspan="4">Collision Rate (%) ↓</th></tr>
+                    <tr><th>1s</th><th>2s</th><th>3s</th><th>Avg.</th><th>1s</th><th>2s</th><th>3s</th><th>Avg.</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>ST-P3</td><td>1.33</td><td>2.11</td><td>2.90</td><td>2.11</td><td>0.23</td><td>0.62</td><td>1.27</td><td>0.71</td></tr>
+                    <tr><td>OccNet</td><td>1.29</td><td>2.13</td><td>2.99</td><td>2.13</td><td>0.21</td><td>0.59</td><td>1.37</td><td>0.72</td></tr>
+                    <tr><td>UniAD</td><td>0.48</td><td>0.96</td><td>1.65</td><td>1.03</td><td>0.05</td><td>0.17</td><td>0.71</td><td>0.31</td></tr>
+                    <tr><td>VAD</td><td>0.41</td><td>0.70</td><td>1.05</td><td>0.72</td><td>0.07</td><td>0.18</td><td>0.43</td><td>0.23</td></tr>
+                    <tr><td>PPAD</td><td>0.31</td><td>0.56</td><td>0.87</td><td>0.58</td><td>0.08</td><td>0.12</td><td>0.38</td><td>0.19</td></tr>
+                    <tr><td>GenAD</td><td>0.28</td><td>0.49</td><td>0.78</td><td>0.52</td><td>0.08</td><td>0.14</td><td>0.34</td><td>0.19</td></tr>
+                    <tr><td>BEV-Planner</td><td>0.30</td><td>0.52</td><td>0.83</td><td>0.55</td><td>0.10</td><td>0.37</td><td>1.30</td><td>0.59</td></tr>
+                    <tr><td>LAW</td><td>0.26</td><td>0.57</td><td>1.01</td><td>0.61</td><td>0.14</td><td>0.21</td><td>0.54</td><td>0.30</td></tr>
+                    <tr><td>World4Drive</td><td>0.23</td><td>0.47</td><td>0.81</td><td>0.50</td><td>0.02</td><td>0.12</td><td>0.33</td><td>0.16</td></tr>
+                    <tr><td>WorldRFT</td><td>0.21</td><td>0.44</td><td>0.76</td><td>0.47</td><td>0.10</td><td>0.11</td><td>0.23</td><td>0.15</td></tr>
+                    <tr class="ours-row"><td>DAWN (Ours)</td><td>0.17</td><td>0.31</td><td>0.52</td><td>0.33</td><td>0.00</td><td>0.10</td><td>0.23</td><td>0.11</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="analysis" class="report-section">
+          <h2>Interaction Rounds</h2>
+          <figure class="paper-figure medium">
+            <a class="figure-link" href="../static/images/interactive_rounds.png" aria-label="Enlarge figure 3. Effect of interactive rounds">
+              <img src="../static/images/interactive_rounds.png" width="1242" height="776" alt="Effect of interactive rounds" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 3.</strong> Planning quality across different numbers of interactive rounds.</figcaption>
+          </figure>
+        </section>
+
+        <section id="qualitative" class="report-section">
+          <h2>Qualitative Results</h2>
+          <figure class="paper-figure">
+            <a class="figure-link" href="../static/images/qualitative_results.png" aria-label="Enlarge figure 4. Qualitative planning results">
+              <img src="../static/images/qualitative_results.png" width="4638" height="1320" alt="Qualitative planning results" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 4.</strong> Qualitative planning results in representative driving scenarios.</figcaption>
+          </figure>
+        </section>
+
+        <section id="BibTeX" class="report-section">
+          <div class="citation-heading">
+            <h2>BibTeX</h2>
+            <button class="copy-citation" type="button" hidden>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5h8.8c.7 0 1.2.5 1.2 1.2v8.6c0 .7-.5 1.2-1.2 1.2H7.5c-.7 0-1.2-.5-1.2-1.2V7.7c0-.7.5-1.2 1.2-1.2ZM13.5 3.7c0-.7-.5-1.2-1.2-1.2H3.7c-.7 0-1.2.5-1.2 1.2v8.6c0 .7.5 1.2 1.2 1.2"/></svg> <span aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <pre tabindex="0"><code id="bibtex-code">@misc{lu2026dawn,
+  title={The DAWN of World-Action Interactive Models},
+  author={Hongbo Lu and Liang Yao and Chenghao He and Haoyu Wang and Xiang Gu and Xianfei Li and Wenlong Liao and Tao He and Pai Peng},
+  year={2026},
+  eprint={2605.11550},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2605.11550},
 }</code></pre>
+        </section>
+        <a class="other-project" href="../RISE/">
+          <span>Next project</span>
+          <strong>RISE <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14M10 3l7 7-7 7"/></svg></strong>
+        </a>
       </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            </p>
-          </div>
-        </div>
-      </div>
+  <dialog class="viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-controls">
+      <button type="button" aria-label="Zoom out" data-zoom="out"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14"/></svg></button>
+      <button type="button" aria-label="Zoom in" data-zoom="in"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14"/></svg></button>
+      <button type="button" aria-label="Close figure" data-close autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="Enlarged figure" role="region"></div>
+    <p id="viewer-caption"></p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="../"><img src="../static/images/cowa.svg" alt="" width="27" height="24"> COWARobot Co. Ltd</a>
+      <p class="credits">Based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a> and <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>.</p>
+      <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5v-15m-6.5 6.5L10 2.5 16.5 9"/></svg></a>
     </div>
   </footer>
 </body>

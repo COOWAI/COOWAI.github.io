@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" fill="#104ec4">
+  <defs>
+    <rect id="tile" x="-108" y="-108" width="216" height="216" rx="54" transform="rotate(45)"/>
+  </defs>
+  <g stroke="#104ec4" stroke-width="31" stroke-linecap="round" fill="none">
+    <path d="M601 129 510 38Q480 8 450 38L376 112Q346 142 376 172L471 267"/>
+    <rect x="-92.5" y="-92.5" width="185" height="185" rx="38.5" transform="translate(308 314) rotate(45)"/>
+    <rect x="-92.5" y="-92.5" width="185" height="185" rx="38.5" transform="translate(652 314) rotate(45)"/>
+    <path d="M359 821 450 730Q480 700 510 730L601 821"/>
+  </g>
+  <use href="#tile" x="136" y="486"/>
+  <use href="#tile" x="480" y="486"/>
+  <use href="#tile" x="824" y="486"/>
+  <use href="#tile" x="308" y="658"/>
+  <use href="#tile" x="652" y="658"/>
+</svg>
