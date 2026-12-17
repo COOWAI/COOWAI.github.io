@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDFusion · CVPR 2025 | COOWA Research</title>
+  <meta name="description" content="GDFusion uses a compact memory of earlier camera views to predict which parts of a 3D scene are occupied and what occupies them.">
+  <link rel="canonical" href="https://coowai.github.io/GDFusion/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="COOWA Research">
+  <meta property="og:title" content="GDFusion · CVPR 2025">
+  <meta property="og:description" content="GDFusion uses a compact memory of earlier camera views to predict which parts of a 3D scene are occupied and what occupies them.">
+  <meta property="og:url" content="https://coowai.github.io/GDFusion/">
+  <meta property="og:image" content="https://coowai.github.io/static/images/gdfusion_overview.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Dubing Chen, Huan Zheng, Jin Fang, Xingping Dong, Xianfei Li, Wenlong Liao, Tao He, Pai Peng, Jianbing Shen">
+  <meta name="citation_title" content="Rethinking Temporal Fusion with a Unified Gradient Descent View for 3D Semantic Occupancy Prediction">
+  <meta name="citation_author" content="Chen, Dubing">
+  <meta name="citation_author" content="Zheng, Huan">
+  <meta name="citation_author" content="Fang, Jin">
+  <meta name="citation_author" content="Dong, Xingping">
+  <meta name="citation_author" content="Li, Xianfei">
+  <meta name="citation_author" content="Liao, Wenlong">
+  <meta name="citation_author" content="He, Tao">
+  <meta name="citation_author" content="Peng, Pai">
+  <meta name="citation_author" content="Shen, Jianbing">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition">
+  <meta name="citation_firstpage" content="1505">
+  <meta name="citation_lastpage" content="1515">
+  <meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Rethinking_Temporal_Fusion_with_a_Unified_Gradient_Descent_View_for_CVPR_2025_paper.pdf">
+  <link rel="icon" type="image/svg+xml" href="../static/images/cowa.svg">
+  <link rel="apple-touch-icon" href="../static/images/favicon.ico">
+  <link rel="preload" href="../static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/index.css?v=20261217-3">
+  <script defer src="../static/js/index.js?v=20261217-3"></script>
+</head>
+<body id="top" class="report publication">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-inner" aria-label="Main navigation">
+      <a class="brand" href="../">
+        <img src="../static/images/cowa.svg" alt="" width="38" height="33">
+        <span>COOWA <span class="wordmark-light">Research</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <details class="project-menu">
+          <summary>Projects <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+          <div class="menu-links">
+            <a href="../WAM/">WAM</a>
+            <a href="../AutonomousDriving/" aria-current="location">Autonomous Driving</a>
+          </div>
+        </details>
+        <a class="github-link" href="https://github.com/COOWAI" target="_blank" rel="noopener noreferrer" aria-label="COOWAI on GitHub">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> <span>GitHub</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="report-cover">
+      <div class="wrap">
+        <div class="report-intro">
+          <p class="venue"><a href="../AutonomousDriving/">Autonomous Driving</a> <span aria-hidden="true">/</span> CVPR 2025</p>
+          <h1>GDFusion</h1>
+          <p class="publication-title">Rethinking Temporal Fusion with a Unified Gradient Descent View for 3D Semantic Occupancy Prediction</p>
+          <div class="resources">
+            <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Rethinking_Temporal_Fusion_with_a_Unified_Gradient_Descent_View_for_CVPR_2025_paper.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg> Paper</a>
+            <a href="https://arxiv.org/abs/2504.12959" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h6.5L16 6.5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 2v5h5M7.5 10.5h5M7.5 14h3.5"/></svg> arXiv</a>
+            <a href="https://github.com/cdb342/GDFusion" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> Code</a>
+            <a href="#BibTeX"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5H2.8v5h4.7V6.5ZM7.5 11.5c0 2.8-1.5 4-3.5 4.7m13.2-9.7h-4.7v5h4.7V6.5Zm0 5c0 2.8-1.5 4-3.5 4.7"/></svg> BibTeX</a>
+          </div>
+        </div>
+        <a class="architecture-link" href="../static/images/gdfusion_overview.png" aria-label="Enlarge the GDFusion architecture diagram">
+          <img src="../static/images/gdfusion_overview.png" width="1599" height="379" alt="Temporal fusion of geometry, voxel, motion and scene features in GDFusion" fetchpriority="high">
+          <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        </a>
+      </div>
+    </header>
+
+    <div class="wrap report-layout">
+      <nav class="contents" aria-label="On this page">
+        <p class="toc-heading">On this page</p>
+        <div class="toc-links">
+          <a href="#authors">Authors</a>
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#BibTeX">BibTeX</a>
+        </div>
+      </nav>
+
+      <div class="report-content">
+        <section id="authors" class="report-section">
+          <h2>Authors</h2>
+          <p class="authors">
+            <span class="author-group">
+              <span class="author-block">Dubing Chen<sup>1</sup>,</span>
+              <span class="author-block">Huan Zheng<sup>1</sup>,</span>
+              <span class="author-block">Jin Fang<sup>1</sup>,</span>
+              <span class="author-block">Xingping Dong<sup>2</sup>,</span>
+            </span>
+            <span class="author-group">
+              <span class="author-block">Xianfei Li<sup>3</sup>,</span>
+              <span class="author-block">Wenlong Liao<sup>3</sup>,</span>
+              <span class="author-block">Tao He<sup>3</sup>,</span>
+              <span class="author-block">Pai Peng<sup>3</sup>,</span>
+              <span class="author-block">Jianbing Shen<sup>1,*</sup></span>
+            </span>
+          </p>
+          <p class="affiliations">
+            <span class="author-block"><sup>1</sup>SKL-IOTSC, CIS, University of Macau</span>
+            <span class="author-block"><sup>2</sup>Wuhan University</span>
+            <span class="author-block"><sup>3</sup>COWAROBOT Co. Ltd.</span>
+          </p>
+          <p class="author-notes"><sup>*</sup>Corresponding author</p>
+        </section>
+
+        <section id="overview" class="report-section">
+          <h2>Overview</h2>
+          <p>A passing truck can briefly hide a pedestrian or a stretch of road. A vehicle can use earlier camera views to fill those gaps, but storing a sequence of full 3D feature grids takes considerable memory. GDFusion summarizes that history in a fixed-size state and updates it with each new frame.</p>
+        </section>
+
+        <section id="method" class="report-section">
+          <h2>Method</h2>
+          <p>The model carries information forward at several stages. Past depth estimates help lift images into 3D. Motion estimates align features of moving objects across frames. Scene features retain context such as lighting and road conditions. GDFusion treats each recurrent update as a gradient descent step in feature space, so the same update rule can combine these different signals.</p>
+          <p><a class="paper-source" href="https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Rethinking_Temporal_Fusion_with_a_Unified_Gradient_Descent_View_for_CVPR_2025_paper.html" target="_blank" rel="noopener noreferrer">Read the CVPR 2025 paper <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></p>
+        </section>
+
+        <section id="results" class="report-section">
+          <h2>Results</h2>
+          <p>On the Occ3D benchmark, adding GDFusion to ALOcc raised mean intersection over union (mIoU) from 45.5 to 46.5 and reduced inference memory from 10,793 to 4,347 MB. The comparison below uses a ResNet-50 backbone and 256 × 704 input images.</p>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Occ3D semantic occupancy prediction">
+            <table aria-label="Occ3D semantic occupancy prediction">
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">mIoU ↑</th><th scope="col">Dynamic mIoU ↑</th><th scope="col">IoU ↑</th><th scope="col">Memory (MB) ↓</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">BEVDetOcc-SF</th><td>41.9</td><td>34.4</td><td>75.1</td><td>10,717</td></tr>
+                <tr class="ours-row"><th scope="row">BEVDetOcc-GF</th><td>43.6</td><td>36.0</td><td>77.8</td><td>3,017</td></tr>
+                <tr><th scope="row">FB-Occ</th><td>39.8</td><td>34.2</td><td>69.9</td><td>4,099</td></tr>
+                <tr class="ours-row"><th scope="row">FB-Occ-GF</th><td>41.7</td><td>35.8</td><td>73.2</td><td>2,879</td></tr>
+                <tr><th scope="row">ALOcc</th><td>45.5</td><td>39.3</td><td>75.3</td><td>10,793</td></tr>
+                <tr class="ours-row"><th scope="row">ALOcc-GF</th><td>46.5</td><td>40.2</td><td>77.4</td><td>4,347</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The GF suffix marks models using GDFusion. Dynamic mIoU covers moving object classes. <a class="paper-source" href="https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Rethinking_Temporal_Fusion_with_a_Unified_Gradient_Descent_View_for_CVPR_2025_paper.pdf#page=7" target="_blank" rel="noopener noreferrer">Table 1 in the paper</a></p>
+          <figure class="paper-figure narrow">
+            <a class="figure-link" href="../static/images/gdfusion_memory.png" aria-label="Enlarge the GDFusion results">
+              <img src="../static/images/gdfusion_memory.png" width="1109" height="757" alt="Mean intersection over union versus FP32 inference memory for occupancy models" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption>GDFusion variants use less inference memory while improving occupancy predictions. The arrows connect each baseline to its GDFusion variant. Figures from the <a class="paper-source" href="https://cdb342.github.io/GDFusion/" target="_blank" rel="noopener noreferrer">GDFusion project page</a>.</figcaption>
+          </figure>
+        </section>
+
+        <section id="BibTeX" class="report-section">
+          <div class="citation-heading">
+            <h2>BibTeX</h2>
+            <button class="copy-citation" type="button" hidden>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5h8.8c.7 0 1.2.5 1.2 1.2v8.6c0 .7-.5 1.2-1.2 1.2H7.5c-.7 0-1.2-.5-1.2-1.2V7.7c0-.7.5-1.2 1.2-1.2ZM13.5 3.7c0-.7-.5-1.2-1.2-1.2H3.7c-.7 0-1.2.5-1.2 1.2v8.6c0 .7.5 1.2 1.2 1.2"/></svg> <span aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <pre tabindex="0"><code id="bibtex-code">@inproceedings{Chen_2025_CVPR,
+  title={Rethinking Temporal Fusion with a Unified Gradient Descent View for 3D Semantic Occupancy Prediction},
+  author={Chen, Dubing and Zheng, Huan and Fang, Jin and Dong, Xingping and Li, Xianfei and Liao, Wenlong and He, Tao and Peng, Pai and Shen, Jianbing},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  month={June},
+  pages={1505--1515},
+  year={2025},
+  url={https://openaccess.thecvf.com/content/CVPR2025/html/Chen_Rethinking_Temporal_Fusion_with_a_Unified_Gradient_Descent_View_for_CVPR_2025_paper.html}
+}</code></pre>
+        </section>
+        <a class="other-project" href="../GPVL/">
+          <span>Next paper</span>
+          <strong>GPVL <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h15m-6-6 6 6-6 6"/></svg></strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-controls">
+      <button type="button" aria-label="Zoom out" data-zoom="out"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14"/></svg></button>
+      <button type="button" aria-label="Zoom in" data-zoom="in"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14"/></svg></button>
+      <button type="button" aria-label="Close figure" data-close autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="Enlarged figure" role="region"></div>
+    <p id="viewer-caption"></p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="https://www.cowarobot.com/"><img src="../static/images/cowa.svg" alt="" width="27" height="24"> COOWA</a>
+      <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5v-15m-6.5 6.5L10 2.5 16.5 9"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

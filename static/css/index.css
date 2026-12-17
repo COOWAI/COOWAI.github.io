@@ -77,8 +77,8 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
   transition: color .18s;
 }
 .nav-links a[aria-current], .nav-links a:hover, .project-menu summary:hover,
-.project-menu[open] summary, .report .project-menu summary { color: var(--accent); }
-.nav-links > a[aria-current]::after, .report .project-menu summary::after {
+.project-menu[open] summary, :is(.report, .collection) .project-menu summary { color: var(--accent); }
+.nav-links > a[aria-current]::after, :is(.report, .collection) .project-menu summary::after {
   content: "";
   position: absolute;
   bottom: -1px;
@@ -106,7 +106,6 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
 }
 .menu-links a { display: block; padding: 9px 12px; border-radius: 6px; }
 .menu-links a:hover, .menu-links a:focus-visible { background: var(--pale); }
-.menu-children { margin: 0 0 5px 15px; padding-left: 5px; border-left: 1px solid var(--line); color: var(--muted); font-weight: 480; }
 .github-link { gap: 8px; }
 .github-link::before {
   content: "";
@@ -201,20 +200,13 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
 .robot-lineup img { width: 100%; }
 .projects { padding: clamp(40px, 3.8vw, 60px) 0 clamp(64px, 6.5vw, 96px); }
 .projects h2 { margin-bottom: 28px; }
-.project-tabs {
+.project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(22px, 2.4vw, 36px);
 }
-.project-tab {
-  display: flex;
-  flex-direction: column;
-  scroll-margin-top: 90px;
-  border-bottom: 2px solid var(--line);
-  transition: border-color .2s, color .2s;
-}
-.project-tab[aria-selected="true"] { color: var(--accent); border-color: currentColor; }
-.project-tab:hover { color: var(--accent); }
+.project-card { display: block; border-radius: 14px; transition: color .2s; }
+.project-card:is(:hover, :focus-visible) { color: var(--accent); }
 .project-photo {
   display: grid;
   place-items: center;
@@ -237,38 +229,62 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
     linear-gradient(175deg, #476189, #aec5e2 65%, #809cc0);
 }
 .project-photo.bus img { height: 119%; top: -15%; object-fit: contain; }
-.project-tab:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.project-card:is(:hover, :focus-visible) img { transform: scale(1.04); }
 .project-label {
   display: flex;
   align-items: center;
-  flex: 1;
   gap: 14px;
-  padding: 17px 0 19px;
-  font-size: clamp(21px, 1.9vw, 29px);
+  padding-top: 17px;
+  font-size: clamp(24px, 2vw, 30px);
   font-weight: 620;
   line-height: 1.24;
   letter-spacing: -.04em;
 }
 .project-label span { font-size: 15px; font-weight: 480; color: var(--muted); letter-spacing: -.015em; }
 .project-label .icon { margin-left: auto; width: .9em; height: .9em; transition: transform .2s; }
-.project-tab:not([aria-selected="true"]) .icon { transform: rotate(-90deg); }
-/* Keep the category links usable before the tab script runs or if it is unavailable. */
-.project-tabs:not([role]):has(#autonomous-driving:target) ~ #wam-projects,
-.project-tabs:not([role]):not(:has(#autonomous-driving:target)) ~ #driving-projects { display: none; }
-.project-panel { padding-top: clamp(28px, 2.7vw, 40px); }
-.empty-projects { text-align: center; color: var(--muted); padding-block: 34px; }
-.project-entry {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
+.project-card:is(:hover, :focus-visible) .icon,
+.paper-entry:is(:hover, :focus-visible) .icon { transform: translateX(4px); }
+
+/* Project pages */
+.collection-header {
+  padding-block: clamp(30px, 3.2vw, 50px) clamp(34px, 3.2vw, 52px);
+  background: linear-gradient(108deg, #f7faff, #e8f0fd);
+  border-bottom: 1px solid var(--line);
+}
+.all-projects, .paper-action {
+  display: inline-flex;
   align-items: center;
-  gap: clamp(24px, 4vw, 65px);
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 550;
+  font-size: 14px;
+  letter-spacing: -.014em;
 }
-.project-entry + .project-entry {
-  border-top: 1px solid var(--line);
-  margin-top: clamp(28px, 2.7vw, 40px);
-  padding-top: clamp(28px, 2.7vw, 40px);
+.all-projects:hover { text-decoration: underline; text-underline-offset: 3px; }
+.collection-header h1 {
+  font-size: clamp(40px, 4.1vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  margin: 18px 0 12px -.04em;
 }
-.project-info { color: var(--muted); line-height: 1.5; letter-spacing: -.01em; }
+.collection-header p, .publication-title {
+  max-width: 63ch;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.55;
+  letter-spacing: -.014em;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.paper-list { padding-block: 10px clamp(30px, 3vw, 52px); }
+.paper-entry {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 42%);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: clamp(28px, 2.6vw, 40px);
+}
+.paper-entry + .paper-entry { border-top: 1px solid var(--line); }
+.paper-title { max-width: 54ch; color: var(--muted); line-height: 1.5; letter-spacing: -.01em; text-wrap: pretty; }
 .report-date {
   display: flex;
   gap: 10px;
@@ -279,27 +295,25 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
   letter-spacing: .1em;
 }
 .report-date span { color: #96a1b1; }
-.project-entry h3 {
-  margin: 8px 0 7px;
-  color: var(--ink);
-  font-size: clamp(28px, 2.5vw, 38px);
-  line-height: 1.15;
-  letter-spacing: -.045em;
+.paper-entry h2 {
+  margin: 9px 0 6px;
+  font-size: clamp(19px, 1.55vw, 22px);
+  line-height: 1.22;
+  letter-spacing: -.035em;
+  transition: color .2s;
 }
-.project-link:hover { color: var(--accent); }
-.project-actions { display: flex; align-items: center; gap: 24px; margin-top: 20px; }
-.project-actions a { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 560; }
-.project-actions a:first-child, .project-actions a:hover { color: var(--accent); }
-.project-actions .icon { width: 16px; height: 16px; transition: transform .2s; }
-.project-actions a:hover .icon { transform: translate(2px,-2px); }
+.paper-entry:is(:hover, :focus-visible) h2 { color: var(--accent); }
+.paper-action { margin-top: 17px; }
+.paper-action .icon { transition: transform .2s; }
 .architecture-preview {
-  display: block;
-  padding: 18px;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 1.1vw, 16px);
   border: 1px solid var(--line);
   border-radius: 12px;
   transition: border-color .2s;
 }
-.architecture-preview:hover { border-color: #a7bbdf; }
+.paper-entry:is(:hover, :focus-visible) .architecture-preview { border-color: #a7bbdf; }
 .architecture-preview img { width: 100%; }
 
 @media (min-width: 1101px) and (max-height: 850px) {
@@ -327,7 +341,7 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
   .github-link::before { margin-right: 10px; }
   .intro-copy h1 { font-size: 5.9vw; }
   .intro-description { font-size: 16px; }
-  .project-info { font-size: 15px; }
+  .paper-title { font-size: 15px; }
   .credits { order: 1; flex-basis: 100%; }
 }
 @media (max-width: 700px) {
@@ -348,18 +362,17 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
   .robot-lineup { position: relative; width: 112%; left: -6%; margin-top: -14%; transform: none; }
   .projects { padding-block: 35px 52px; }
   .projects h2 { margin-bottom: 21px; font-size: clamp(24px, 6.5vw, 30px); }
-  .project-tabs { gap: 12px; }
-  .project-tab { scroll-margin-top: 20px; }
-  .project-photo { aspect-ratio: 1.55; border-radius: 9px; }
-  .project-photo.bus img { width: 94%; height: 100%; top: -3%; }
-  .project-label { padding-block: 12px; font-size: clamp(14px, 3.7vw, 20px); gap: 3px; }
-  .project-label span, .project-label .icon { display: none; }
-  .project-entry { grid-template-columns: 1fr; gap: 16px; }
-  .project-info { display: contents; }
+  .project-grid { grid-template-columns: 1fr; gap: 28px; }
+  .project-photo { aspect-ratio: 2.5; border-radius: 10px; }
+  .project-label { padding-top: 12px; font-size: 23px; gap: 10px; }
+  .project-label span { font-size: 13px; }
+  .collection-header h1 { font-size: clamp(36px, 9vw, 46px); margin-block: 15px 10px; }
+  .collection-header p, .publication-title { font-size: 16px; }
+  .paper-entry { grid-template-columns: 1fr; gap: 15px; }
+  .paper-info { display: contents; }
   .report-date { font-size: 10px; }
-  .project-entry h3 { margin: -8px 0; }
-  .project-actions { order: 1; margin-top: 0; }
-  .project-actions a { font-size: 14px; }
+  .paper-entry h2 { margin: -7px 0; }
+  .paper-action { order: 1; margin-top: 0; }
   .architecture-preview { padding: 10px; }
   .site-footer { font-size: 12px; }
   .footer-inner { min-height: 78px; gap: 16px; }
@@ -412,6 +425,15 @@ h3 { line-height: 1.3; letter-spacing: -.028em; }
   letter-spacing: -.052em;
   max-width: 14em;
 }
+.publication .report-cover h1 { margin-bottom: 12px; }
+.publication-title { margin-bottom: 25px; font-weight: 480; text-wrap: balance; }
+.publication .venue { flex-wrap: wrap; }
+.publication .table-scroll { margin-top: 20px; }
+.publication tbody th { text-align: left; background: inherit; color: inherit; font-weight: 550; }
+.publication .table-note a { white-space: nowrap; }
+.publication .affiliations .author-block { white-space: normal; }
+.paper-source { color: var(--accent); text-underline-offset: 3px; }
+.paper-source:hover { text-decoration: underline; }
 .resources { display: flex; flex-wrap: wrap; gap: 11px; }
 .resources a, .copy-citation {
   display: inline-flex;
@@ -695,6 +717,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   .features h3 { font-size: 17px; }
   .report-section { font-size: 16px; }
   .report-cover h1 { max-width: 13.25em; }
+  .resources { gap: 8px; }
+  .resources a { padding-inline: 13px; }
   .table-scroll { font-size: 13px; }
   th,td { padding: 11px 10px; }
 }
@@ -737,7 +761,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .features p { font-size: 14px; }
 }
 @media (max-width: 700px) {
-  .report-cover { padding: 44px 0 38px; }
+  .report-cover { padding: 38px 0 34px; }
   .report-cover h1 { font-size: clamp(33px, 7.9vw, 44px); line-height: 1.08; margin: 20px 0 28px; max-width: 13em; }
   .venue { gap: 6px; font-size: 10px; letter-spacing: .065em; }
   .venue::before { width: 18px; }
@@ -772,7 +796,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .benchmark-tabs button { font-size: 14px; }
   .table-scroll { font-size: 12.5px; }
   th,td { padding: 10px 9px; }
-  tbody td:first-child, thead tr:first-child th:first-child {
+  tbody :is(td, th):first-child, thead tr:first-child th:first-child {
     background: inherit;
     position: sticky;
     left: 0;
@@ -788,7 +812,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   #viewer-caption { font-size: 13px; }
 }
 @media (max-width: 470px) {
-  .rise .resources { display: grid; grid-template-columns: 1fr 1fr; max-width: 310px; }
+  :is(.rise, .publication) .resources { display: grid; grid-template-columns: 1fr 1fr; max-width: 310px; }
   .report-cover h1 { text-wrap: balance; }
 }
 @media (max-width: 370px) {

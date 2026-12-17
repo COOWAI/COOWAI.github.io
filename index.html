@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore COOWA’s open-source robotics research, including DAWN and RISE, two projects on world action models.">
-  <meta name="keywords" content="COOWA, robotics, CooWAM, world action models, DAWN, RISE">
+  <meta name="description" content="Explore COOWA’s robotics research and open-source projects in world action models and autonomous driving.">
+  <meta name="keywords" content="COOWA, robotics, CooWAM, world action models, autonomous driving">
   <meta name="author" content="COOWA Research">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="COOWA Research">
@@ -19,8 +19,8 @@
   <link rel="icon" type="image/svg+xml" href="static/images/cowa.svg">
   <link rel="apple-touch-icon" href="static/images/favicon.ico">
   <link rel="preload" href="static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/index.css?v=20261217-2">
-  <script defer src="static/js/index.js?v=20261217-2"></script>
+  <link rel="stylesheet" href="static/css/index.css?v=20261217-3">
+  <script defer src="static/js/index.js?v=20261217-3"></script>
 </head>
 <body id="top" class="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,12 +35,8 @@
         <details class="project-menu">
           <summary>Projects <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></summary>
           <div class="menu-links">
-            <a href="#wam">WAM</a>
-            <div class="menu-children">
-              <a href="DAWN/">DAWN</a>
-              <a href="RISE/">RISE</a>
-            </div>
-            <a href="#autonomous-driving">Autonomous Driving</a>
+            <a href="WAM/">WAM</a>
+            <a href="AutonomousDriving/">Autonomous Driving</a>
           </div>
         </details>
         <a class="github-link" href="https://github.com/COOWAI" target="_blank" rel="noopener noreferrer" aria-label="COOWAI on GitHub">
@@ -76,53 +72,19 @@
 
     <section class="wrap projects" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Open-source projects</h2>
-      <div class="project-tabs" aria-labelledby="projects-title">
-        <a class="project-tab" id="wam" href="#wam" aria-controls="wam-projects">
-          <span class="project-photo">
+      <div class="project-grid">
+        <a class="project-card" id="wam" href="WAM/">
+          <div class="project-photo">
             <img src="static/images/coowa-quadrupeds.webp" alt="" width="8005" height="2956">
-          </span>
-          <span class="project-label">WAM <span>World Action Models</span><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></span>
+          </div>
+          <h3 class="project-label">WAM <span>World Action Models</span><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h15m-6-6 6 6-6 6"/></svg></h3>
         </a>
-        <a class="project-tab" id="autonomous-driving" href="#autonomous-driving" aria-controls="driving-projects">
-          <span class="project-photo bus">
+        <a class="project-card" id="autonomous-driving" href="AutonomousDriving/">
+          <div class="project-photo bus">
             <img src="static/images/coowa-bus.webp" alt="" width="1934" height="1250">
-          </span>
-          <span class="project-label">Autonomous Driving <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></span>
+          </div>
+          <h3 class="project-label">Autonomous Driving <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h15m-6-6 6 6-6 6"/></svg></h3>
         </a>
-      </div>
-
-      <div class="project-panel" id="wam-projects" aria-labelledby="wam">
-        <article class="project-entry">
-          <div class="project-info">
-            <p class="report-date">Technical report <span aria-hidden="true">/</span> May 2026</p>
-            <h3><a class="project-link" href="DAWN/">DAWN</a></h3>
-            <p>The DAWN of World-Action Interactive Models</p>
-            <div class="project-actions">
-              <a href="DAWN/" aria-label="View the DAWN project">View project <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a>
-              <a href="https://github.com/COOWAI/DAWN" target="_blank" rel="noopener noreferrer" aria-label="DAWN code on GitHub">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a>
-            </div>
-          </div>
-          <a class="architecture-preview" href="DAWN/">
-            <img src="static/images/dawn_overview.png" alt="DAWN model architecture" width="3804" height="1439" loading="lazy">
-          </a>
-        </article>
-        <article class="project-entry">
-          <div class="project-info">
-            <p class="report-date">Technical report <span aria-hidden="true">/</span> July 2026</p>
-            <h3><a class="project-link" href="RISE/">RISE</a></h3>
-            <p>RISE: Adaptive Imagination for World Action Models</p>
-            <div class="project-actions">
-              <a href="RISE/" aria-label="View the RISE project">View project <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a>
-              <a href="https://github.com/COOWAI/RISE" target="_blank" rel="noopener noreferrer" aria-label="RISE code on GitHub">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a>
-            </div>
-          </div>
-          <a class="architecture-preview" href="RISE/">
-            <img src="static/images/rise_overview.png" alt="RISE training and inference architecture" width="3859" height="907" loading="lazy">
-          </a>
-        </article>
-      </div>
-      <div class="project-panel" id="driving-projects" aria-labelledby="autonomous-driving" tabindex="0">
-        <p class="empty-projects">No projects yet.</p>
       </div>
     </section>
   </main>

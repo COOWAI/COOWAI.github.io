@@ -13,42 +13,6 @@ function setupProjectMenu() {
   });
 }
 
-function setupProjects(list) {
-  const tabs = [...list.querySelectorAll('.project-tab')];
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  list.setAttribute('role', 'tablist');
-
-  function selectFromURL() {
-    const selected = tabs.find(tab => tab.hash === location.hash) || tabs[0];
-    tabs.forEach((tab, i) => {
-      const active = selected === tab;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      panels[i].hidden = !active;
-    });
-  }
-
-  tabs.forEach((tab, i) => {
-    tab.setAttribute('role', 'tab');
-    panels[i].setAttribute('role', 'tabpanel');
-    tab.addEventListener('keydown', event => {
-      const next = {
-        ArrowLeft: (i + tabs.length - 1) % tabs.length,
-        ArrowRight: (i + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1,
-        ' ': i,
-      }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      tabs[next].focus({ preventScroll: true });
-      tabs[next].click();
-    });
-  });
-  window.addEventListener('hashchange', selectFromURL);
-  selectFromURL();
-}
-
 // The reports keep all text, tables, image links and citations accessible without JavaScript.
 function setupContents() {
   const nav = document.querySelector('.toc-links');
@@ -234,10 +198,8 @@ function setupFigures() {
 }
 
 setupProjectMenu();
-const projectTabs = document.querySelector('.project-tabs');
-if (projectTabs) setupProjects(projectTabs);
 if (document.querySelector('.report-content')) {
-  setupBenchmarks();
+  if (document.querySelector('.benchmarks')) setupBenchmarks();
   setupContents();
   setupCitation();
   setupFigures();
