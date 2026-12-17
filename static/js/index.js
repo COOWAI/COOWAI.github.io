@@ -1,3 +1,54 @@
+function setupProjectMenu() {
+  const menu = document.querySelector('.project-menu');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+}
+
+function setupProjects(list) {
+  const tabs = [...list.querySelectorAll('.project-tab')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  list.setAttribute('role', 'tablist');
+
+  function selectFromURL() {
+    const selected = tabs.find(tab => tab.hash === location.hash) || tabs[0];
+    tabs.forEach((tab, i) => {
+      const active = selected === tab;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    panels[i].setAttribute('role', 'tabpanel');
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+        ' ': i,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs[next].focus({ preventScroll: true });
+      tabs[next].click();
+    });
+  });
+  window.addEventListener('hashchange', selectFromURL);
+  selectFromURL();
+}
+
 // The reports keep all text, tables, image links and citations accessible without JavaScript.
 function setupContents() {
   const nav = document.querySelector('.toc-links');
@@ -127,7 +178,7 @@ function setupFigures() {
     stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
   }
 
-  document.querySelectorAll('.figure-link').forEach(link => {
+  document.querySelectorAll('.figure-link, .architecture-link').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -136,7 +187,7 @@ function setupFigures() {
       image.src = link.href;
       image.alt = original.alt;
       stage.append(image);
-      caption.textContent = link.nextElementSibling.textContent;
+      caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || original.alt;
       viewer.showModal();
       setZoom(1);
       // Start wide diagrams at a readable size on phones. Zooming out restores the full view.
@@ -182,7 +233,12 @@ function setupFigures() {
   });
 }
 
-setupBenchmarks();
-setupContents();
-setupCitation();
-setupFigures();
+setupProjectMenu();
+const projectTabs = document.querySelector('.project-tabs');
+if (projectTabs) setupProjects(projectTabs);
+if (document.querySelector('.report-content')) {
+  setupBenchmarks();
+  setupContents();
+  setupCitation();
+  setupFigures();
+}

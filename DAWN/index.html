@@ -12,7 +12,7 @@
   <meta name="language" content="English">
 
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="COWARobot">
+  <meta property="og:site_name" content="COOWA Research">
   <meta property="og:title" content="The DAWN of World-Action Interactive Models">
   <meta property="og:description" content="A latent generative model that recursively couples world prediction and action denoising for autonomous driving.">
   <meta property="og:url" content="https://coowai.github.io/DAWN/">
@@ -42,7 +42,7 @@
 
   <meta name="theme-color" content="#ffffff">
 
-  <title>The DAWN of World-Action Interactive Models | COWARobot</title>
+  <title>The DAWN of World-Action Interactive Models | COOWA Research</title>
   <link rel="canonical" href="https://coowai.github.io/DAWN/">
 
   <script type="application/ld+json">
@@ -73,8 +73,8 @@
   <link rel="icon" type="image/svg+xml" href="../static/images/cowa.svg">
   <link rel="apple-touch-icon" href="../static/images/favicon.ico">
   <link rel="preload" href="../static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../static/css/index.css?v=20261217">
-  <script defer src="../static/js/index.js?v=20261217"></script>
+  <link rel="stylesheet" href="../static/css/index.css?v=20261217-2">
+  <script defer src="../static/js/index.js?v=20261217-2"></script>
 </head>
 <body class="report dawn" id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -82,12 +82,21 @@
     <nav class="wrap nav-inner" aria-label="Main navigation">
       <a class="brand" href="../">
         <img src="../static/images/cowa.svg" alt="" width="38" height="33">
-        <span>COWARobot <span class="wordmark-light">Research</span></span>
+        <span>COOWA <span class="wordmark-light">Research</span></span>
       </a>
       <div class="nav-links">
         <a href="../">Overview</a>
-        <a href="./" aria-current="page">DAWN</a>
-        <a href="../RISE/">RISE</a>
+        <details class="project-menu">
+          <summary>Projects <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+          <div class="menu-links">
+            <a href="../#wam">WAM</a>
+            <div class="menu-children">
+              <a href="./" aria-current="page">DAWN</a>
+              <a href="../RISE/">RISE</a>
+            </div>
+            <a href="../#autonomous-driving">Autonomous Driving</a>
+          </div>
+        </details>
         <a class="github-link" href="https://github.com/COOWAI" target="_blank" rel="noopener noreferrer" aria-label="COOWAI on GitHub">
           <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> <span>GitHub</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
         </a>
@@ -97,15 +106,20 @@
 
   <main id="main-content">
     <header class="report-cover">
-      <img class="cover-photo" src="../static/images/dawn-cover.webp" alt="" width="1983" height="793" fetchpriority="high">
       <div class="wrap">
-        <p class="venue">Technical Report <span aria-hidden="true">·</span> May 11, 2026</p>
-        <h1>The DAWN of <span class="nowrap">World-Action</span> Interactive Models</h1>
-        <div class="resources">
-          <a href="https://arxiv.org/abs/2605.11550" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h6.5L16 6.5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 2v5h5M7.5 10.5h5M7.5 14h3.5"/></svg> arXiv</a>
-          <a href="https://github.com/COOWAI/DAWN" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> Code</a>
-          <a href="#BibTeX"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5H2.8v5h4.7V6.5ZM7.5 11.5c0 2.8-1.5 4-3.5 4.7m13.2-9.7h-4.7v5h4.7V6.5Zm0 5c0 2.8-1.5 4-3.5 4.7"/></svg> BibTeX</a>
+        <div class="report-intro">
+          <p class="venue"><a href="../#wam">WAM</a> <span aria-hidden="true">/</span> Technical Report <span aria-hidden="true">·</span> May 11, 2026</p>
+          <h1>The DAWN of <span class="nowrap">World-Action</span> <span class="nowrap">Interactive Models</span></h1>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2605.11550" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h6.5L16 6.5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 2v5h5M7.5 10.5h5M7.5 14h3.5"/></svg> arXiv</a>
+            <a href="https://github.com/COOWAI/DAWN" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> Code</a>
+            <a href="#BibTeX"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5H2.8v5h4.7V6.5ZM7.5 11.5c0 2.8-1.5 4-3.5 4.7m13.2-9.7h-4.7v5h4.7V6.5Zm0 5c0 2.8-1.5 4-3.5 4.7"/></svg> BibTeX</a>
+          </div>
         </div>
+        <a class="architecture-link" href="../static/images/dawn_overview.png" aria-label="Enlarge the DAWN architecture diagram">
+          <img src="../static/images/dawn_overview.png" width="3804" height="1439" alt="Overview of DAWN architecture" fetchpriority="high">
+          <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        </a>
       </div>
     </header>
 
@@ -128,15 +142,19 @@
         <section id="authors" class="report-section">
           <h2>Authors</h2>
           <p class="authors">
-            <span class="author-block">Hongbo Lu<sup>1,2,*</sup>,</span>
-            <span class="author-block">Liang Yao<sup>1,*</sup>,</span>
-            <span class="author-block">Chenghao He<sup>1,*</sup>,</span>
-            <span class="author-block">Haoyu Wang<sup>1,*</sup>,</span>
-            <span class="author-block">Xiang Gu<sup>3</sup>,</span>
-            <span class="author-block">Xianfei Li<sup>1,2</sup>,</span>
-            <span class="author-block">Wenlong Liao<sup>1,†</sup>,</span>
-            <span class="author-block">Tao He<sup>1</sup>,</span>
-            <span class="author-block">Pai Peng<sup>1,†,‡</sup></span>
+            <span class="author-group">
+              <span class="author-block">Hongbo Lu<sup>1,2,*</sup>,</span>
+              <span class="author-block">Liang Yao<sup>1,*</sup>,</span>
+              <span class="author-block">Chenghao He<sup>1,*</sup>,</span>
+              <span class="author-block">Haoyu Wang<sup>1,*</sup>,</span>
+            </span>
+            <span class="author-group">
+              <span class="author-block">Xiang Gu<sup>3</sup>,</span>
+              <span class="author-block">Xianfei Li<sup>1,2</sup>,</span>
+              <span class="author-block">Wenlong Liao<sup>1,†</sup>,</span>
+              <span class="author-block">Tao He<sup>1</sup>,</span>
+              <span class="author-block">Pai Peng<sup>1,†,‡</sup></span>
+            </span>
           </p>
           <p class="affiliations">
             <span class="author-block"><sup>1</sup>COWARobot Co. Ltd</span>
@@ -312,7 +330,7 @@
 }</code></pre>
         </section>
         <a class="other-project" href="../RISE/">
-          <span>Next project</span>
+          <span>Next WAM project</span>
           <strong>RISE <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14M10 3l7 7-7 7"/></svg></strong>
         </a>
       </div>
@@ -330,7 +348,7 @@
   </dialog>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="footer-brand" href="../"><img src="../static/images/cowa.svg" alt="" width="27" height="24"> COWARobot Co. Ltd</a>
+      <a class="footer-brand" href="https://www.cowarobot.com/"><img src="../static/images/cowa.svg" alt="" width="27" height="24"> COOWA</a>
       <p class="credits">Based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a> and <a href="https://nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>.</p>
       <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5v-15m-6.5 6.5L10 2.5 16.5 9"/></svg></a>
     </div>
