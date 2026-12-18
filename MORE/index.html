@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MORE: Learning Motion-Oriented Registers for Driving World Models and Planning | COOWA Research</title>
+  <meta name="description" content="MORE learns eight motion-oriented registers per pair of video frames. A world model predicts how these registers change, and a planner uses them to choose a driving trajectory.">
+  <link rel="canonical" href="https://coowai.github.io/MORE/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="COOWA Research">
+  <meta property="og:title" content="MORE: Learning Motion-Oriented Registers for Driving World Models and Planning">
+  <meta property="og:description" content="MORE learns eight motion-oriented registers per pair of video frames. A world model predicts how these registers change, and a planner uses them to choose a driving trajectory.">
+  <meta property="og:url" content="https://coowai.github.io/MORE/">
+  <meta property="og:image" content="https://coowai.github.io/static/images/more_overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="MORE: Learning Motion-Oriented Registers for Driving World Models and Planning">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2027)">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="../static/images/cowa.svg">
+  <link rel="apple-touch-icon" href="../static/images/favicon.ico">
+  <link rel="preload" href="../static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/index.css?v=20261217-3">
+  <script defer src="../static/js/index.js?v=20261218-1"></script>
+</head>
+<body class="report publication" id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-inner" aria-label="Main navigation">
+      <a class="brand" href="../">
+        <img src="../static/images/cowa.svg" alt="" width="38" height="33">
+        <span>COOWA <span class="wordmark-light">Research</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <details class="project-menu">
+          <summary>Projects <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+          <div class="menu-links">
+            <a href="../WAM/" aria-current="location">WAM</a>
+            <a href="../AutonomousDriving/">Autonomous Driving</a>
+          </div>
+        </details>
+        <a class="github-link" href="https://github.com/COOWAI" target="_blank" rel="noopener noreferrer" aria-label="COOWAI on GitHub">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> <span>GitHub</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="report-cover">
+      <div class="wrap">
+        <div class="report-intro">
+          <p class="venue"><a href="../WAM/">WAM</a> <span aria-hidden="true">/</span> ICLR 2027</p>
+          <h1>MORE</h1>
+          <p class="publication-title">Learning Motion-Oriented Registers for Driving World Models and Planning</p>
+          <div class="resources">
+            <a href="#method"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 6 8-4 8 4-8 4-8-4Zm0 4 8 4 8-4M2 14l8 4 8-4"/></svg> Method</a>
+            <a href="#results"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v14h14M7 13V9m4 4V4m4 9V7"/></svg> Results</a>
+          </div>
+        </div>
+        <a class="architecture-link" href="../static/images/more_overview.png" aria-label="Enlarge the MORE architecture diagram">
+          <img src="../static/images/more_overview.png" width="3344" height="1776" alt="MORE learns motion-oriented registers during video pretraining and reuses them for world modeling and planning" fetchpriority="high">
+          <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        </a>
+      </div>
+    </header>
+
+    <div class="wrap report-layout">
+      <nav class="contents" aria-label="On this page">
+        <p class="toc-heading">On this page</p>
+        <div class="toc-links">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#qualitative">Trajectories</a>
+        </div>
+      </nav>
+
+      <div class="report-content">
+        <section id="overview" class="report-section">
+          <h2>Overview</h2>
+          <p>A driving world model often predicts how each patch of a camera image will change. As camera resolution increases, the model has to predict more features at every future step.</p>
+          <p>During video pretraining, MORE learns to summarize each pair of frames and the vehicle’s motion between them in eight tokens called <strong>motion-oriented registers</strong>. This number stays fixed as image resolution grows. The world model predicts future registers, and the planner reads both the observed and predicted registers to choose a path.</p>
+          <figure class="paper-figure">
+            <a class="figure-link" href="../static/images/more_concept.png" aria-label="Enlarge figure 1. Three ways to represent future scenes and a comparison of planning scores against latency">
+              <img src="../static/images/more_concept.png" width="3022" height="1186" alt="Three ways to represent future scenes and a comparison of planning scores against latency" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 1.</strong> The world model can predict images, grids of visual features or a small set of registers. The plot on the right compares planning scores and inference times on NAVSIM-v2.</figcaption>
+          </figure>
+        </section>
+
+        <section id="method" class="report-section">
+          <h2>Motion-oriented registers</h2>
+          <ol class="features">
+            <li>
+              <h3>Encode motion</h3>
+              <p>The encoder adds the vehicle’s displacement and change in heading to the registers for each pair of frames.</p>
+            </li>
+            <li>
+              <h3>Learn from masks</h3>
+              <p>One task predicts hidden patch features using only the registers. A second task hides blocks of registers and asks the model to recover them.</p>
+            </li>
+            <li>
+              <h3>Predict and plan</h3>
+              <p>From four observed frames, the world model predicts 32 future registers in one pass. The planner uses this shared memory to generate and score 64 candidate paths.</p>
+            </li>
+          </ol>
+          <figure class="paper-figure">
+            <a class="figure-link" href="../static/images/more_overview.png" aria-label="Enlarge figure 2. MORE pretraining and joint training for world modeling and planning">
+              <img src="../static/images/more_overview.png" width="3344" height="1776" alt="MORE pretraining and joint training for world modeling and planning" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 2.</strong> The top half shows the two pretraining tasks. The bottom half shows how the world model and planner reuse the registers.</figcaption>
+          </figure>
+        </section>
+
+        <section id="results" class="report-section">
+          <h2>Results</h2>
+          <p>MORE reaches <strong>92.5 EPDMS</strong> on NAVSIM-v2, 1.6 points above NTR. On a single RTX 4090 with a batch size of one, median inference time is <strong>110 ms</strong> per sample for MORE and 1,167 ms for DriveLaW. These timings exclude data loading and driving simulation (Table 7).</p>
+          <div class="benchmarks">
+            <div class="benchmark" id="benchmark-navsim-v2">
+              <h3>NAVSIM-v2</h3>
+              <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM-v2 results">
+                <table aria-label="NAVSIM-v2 comparison">
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">EPDMS ↑</th><th scope="col">EP ↑</th><th scope="col">HC ↑</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">DriveLaW</th><td>88.6</td><td>87.5</td><td>98.4</td></tr>
+                    <tr><th scope="row">Latent-WAM</th><td>89.3</td><td>87.7</td><td>98.1</td></tr>
+                    <tr><th scope="row">DrivoR</th><td>90.3</td><td>87.6</td><td>97.9</td></tr>
+                    <tr><th scope="row">Discrete-WAM</th><td>90.4</td><td>90.5</td><td>98.3</td></tr>
+                    <tr><th scope="row">NTR</th><td>90.9</td><td>88.3</td><td>98.0</td></tr>
+                    <tr class="ours-row"><th scope="row">MORE</th><td>92.5</td><td>91.7</td><td>98.4</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Table 1, selected navtest results. EP measures ego progress and HC measures history comfort. MORE scores 92.5 EPDMS with the corrected human-behavior filter and 88.9 with the original evaluator.</p>
+            </div>
+            <div class="benchmark" id="benchmark-hugsim">
+              <h3>HUGSIM</h3>
+              <div class="table-scroll" role="region" tabindex="0" aria-label="HUGSIM results">
+                <table aria-label="HUGSIM comparison">
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">HD-Score ↑</th><th scope="col">RC ↑</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">UniAD</th><td>28.9</td><td>40.6</td></tr>
+                    <tr><th scope="row">VAD</th><td>12.3</td><td>27.9</td></tr>
+                    <tr><th scope="row">LTF</th><td>24.8</td><td>41.4</td></tr>
+                    <tr><th scope="row">GTRS-Dense</th><td>28.6</td><td>38.0</td></tr>
+                    <tr><th scope="row">DrivoR</th><td>28.1</td><td>43.7</td></tr>
+                    <tr><th scope="row">Latent-WAM</th><td>28.9</td><td>45.9</td></tr>
+                    <tr class="ours-row"><th scope="row">MORE</th><td>39.4</td><td>51.6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Table 2 reports the average driving score and route completion (RC) across four difficulty levels with the corrected evaluator. MORE ran on 436 closed-loop scenarios without additional training on HUGSIM.</p>
+            </div>
+            <div class="benchmark" id="benchmark-navsim-v1">
+              <h3>NAVSIM-v1</h3>
+              <div class="table-scroll" role="region" tabindex="0" aria-label="NAVSIM-v1 results">
+                <table aria-label="NAVSIM-v1 comparison">
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">PDMS ↑</th><th scope="col">EP ↑</th><th scope="col">Cams</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">DriveLaW</th><td>89.1</td><td>81.3</td><td>1</td></tr>
+                    <tr><th scope="row">EponaV2</th><td>90.4</td><td>84.8</td><td>1</td></tr>
+                    <tr><th scope="row">DriveFuture</th><td>90.7</td><td>84.2</td><td>6</td></tr>
+                    <tr><th scope="row">SGDrive†</th><td>91.1</td><td>85.8</td><td>1</td></tr>
+                    <tr><th scope="row">iPad†</th><td>91.7</td><td>88.0</td><td>4</td></tr>
+                    <tr class="ours-row"><th scope="row">MORE</th><td>93.2</td><td>90.7</td><td>3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Table 3, selected navtest results. EP measures ego progress. Cams denotes the number of input cameras. The dagger (†) marks methods that use perception annotations.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="qualitative" class="report-section">
+          <h2>Driving trajectories</h2>
+          <figure class="paper-figure">
+            <a class="figure-link" href="../static/images/more_trajectories.jpg" aria-label="Enlarge figure 3. Driving trajectories for left and right turns, a fork, a stop and a straight road">
+              <img src="../static/images/more_trajectories.jpg" width="2744" height="765" alt="Driving trajectories for left and right turns, a fork, a stop and a straight road" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption><strong>Figure 3.</strong> The camera views and maps show the recorded trajectory in green, MORE in red and DrivoR in blue. At the fork, MORE follows the recorded path to the left. At the stop, its endpoint nearly coincides with the recorded one.</figcaption>
+          </figure>
+        </section>
+
+        <a class="other-project" href="../RISE/" rel="prev">
+          <span>Previous WAM paper</span>
+          <strong>RISE <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14M10 3l7 7-7 7"/></svg></strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-controls">
+      <button type="button" aria-label="Zoom out" data-zoom="out"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14"/></svg></button>
+      <button type="button" aria-label="Zoom in" data-zoom="in"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14"/></svg></button>
+      <button type="button" aria-label="Close figure" data-close autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="Enlarged figure" role="region"></div>
+    <p id="viewer-caption"></p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="https://www.cowarobot.com/"><img src="../static/images/cowa.svg" alt="" width="27" height="24"> COOWA</a>
+      <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5v-15m-6.5 6.5L10 2.5 16.5 9"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

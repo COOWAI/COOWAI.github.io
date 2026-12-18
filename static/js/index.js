@@ -201,6 +201,6 @@ setupProjectMenu();
 if (document.querySelector('.report-content')) {
   if (document.querySelector('.benchmarks')) setupBenchmarks();
   setupContents();
-  setupCitation();
+  if (document.querySelector('.copy-citation')) setupCitation();
   setupFigures();
 }
