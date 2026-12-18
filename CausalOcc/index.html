@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CausalOcc · ICCV 2025 | COOWA Research</title>
+  <meta name="description" content="CausalOcc connects 3D occupancy predictions to the image regions that support them, helping a vehicle locate objects when camera calibration shifts.">
+  <link rel="canonical" href="https://coowai.github.io/CausalOcc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="COOWA Research">
+  <meta property="og:title" content="CausalOcc · ICCV 2025">
+  <meta property="og:description" content="CausalOcc connects 3D occupancy predictions to the image regions that support them, helping a vehicle locate objects when camera calibration shifts.">
+  <meta property="og:url" content="https://coowai.github.io/CausalOcc/">
+  <meta property="og:image" content="https://coowai.github.io/static/images/causalocc_overview.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Dubing Chen, Huan Zheng, Yucheng Zhou, Xianfei Li, Wenlong Liao, Tao He, Pai Peng, Jianbing Shen">
+  <meta name="citation_title" content="Semantic Causality-Aware Vision-Based 3D Occupancy Prediction">
+  <meta name="citation_author" content="Chen, Dubing">
+  <meta name="citation_author" content="Zheng, Huan">
+  <meta name="citation_author" content="Zhou, Yucheng">
+  <meta name="citation_author" content="Li, Xianfei">
+  <meta name="citation_author" content="Liao, Wenlong">
+  <meta name="citation_author" content="He, Tao">
+  <meta name="citation_author" content="Peng, Pai">
+  <meta name="citation_author" content="Shen, Jianbing">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)">
+  <meta name="citation_firstpage" content="24878">
+  <meta name="citation_lastpage" content="24888">
+  <meta name="citation_pdf_url" content="https://openaccess.thecvf.com/content/ICCV2025/papers/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.pdf">
+  <link rel="icon" type="image/svg+xml" href="../static/images/cowa.svg">
+  <link rel="apple-touch-icon" href="../static/images/favicon.ico">
+  <link rel="preload" href="../static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/index.css?v=20261217-3">
+  <script defer src="../static/js/index.js?v=20261218-1"></script>
+</head>
+<body id="top" class="report publication">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav-inner" aria-label="Main navigation">
+      <a class="brand" href="../">
+        <img src="../static/images/cowa.svg" alt="" width="38" height="33">
+        <span>COOWA <span class="wordmark-light">Research</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="../">Overview</a>
+        <details class="project-menu">
+          <summary>Projects <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+          <div class="menu-links">
+            <a href="../WAM/">WAM</a>
+            <a href="../AutonomousDriving/" aria-current="location">Autonomous Driving</a>
+          </div>
+        </details>
+        <a class="github-link" href="https://github.com/COOWAI" target="_blank" rel="noopener noreferrer" aria-label="COOWAI on GitHub">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> <span>GitHub</span> <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <header class="report-cover">
+      <div class="wrap">
+        <div class="report-intro">
+          <p class="venue"><a href="../AutonomousDriving/">Autonomous Driving</a> <span aria-hidden="true">/</span> ICCV 2025</p>
+          <h1>CausalOcc</h1>
+          <p class="publication-title">Semantic Causality-Aware Vision-Based 3D Occupancy Prediction</p>
+          <div class="resources">
+            <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg> Paper</a>
+            <a href="https://arxiv.org/abs/2509.08388" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h6.5L16 6.5V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 2v5h5M7.5 10.5h5M7.5 14h3.5"/></svg> arXiv</a>
+            <a href="https://github.com/cdb342/OccStudio" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.38c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.49.05-.48.05-.48.8.06 1.22.83 1.22.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> OccStudio</a>
+            <a href="#BibTeX"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5H2.8v5h4.7V6.5ZM7.5 11.5c0 2.8-1.5 4-3.5 4.7m13.2-9.7h-4.7v5h4.7V6.5Zm0 5c0 2.8-1.5 4-3.5 4.7"/></svg> BibTeX</a>
+          </div>
+        </div>
+        <a class="architecture-link" href="../static/images/causalocc_overview.png" aria-label="Enlarge the CausalOcc architecture diagram">
+          <img src="../static/images/causalocc_overview.png" width="3144" height="808" alt="CausalOcc links 2D image features to the 3D occupancy decoder through the SCAT module and a causal loss" fetchpriority="high">
+          <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        </a>
+      </div>
+    </header>
+
+    <div class="wrap report-layout">
+      <nav class="contents" aria-label="On this page">
+        <p class="toc-heading">On this page</p>
+        <div class="toc-links">
+          <a href="#authors">Authors</a>
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#BibTeX">BibTeX</a>
+        </div>
+      </nav>
+
+      <div class="report-content">
+        <section id="authors" class="report-section">
+          <h2>Authors</h2>
+          <p class="authors">
+            <span class="author-group">
+              <span class="author-block">Dubing Chen<sup>1</sup>,</span>
+              <span class="author-block">Huan Zheng<sup>1</sup>,</span>
+              <span class="author-block">Yucheng Zhou<sup>1</sup>,</span>
+              <span class="author-block">Xianfei Li<sup>2</sup>,</span>
+            </span>
+            <span class="author-group">
+              <span class="author-block">Wenlong Liao<sup>2</sup>,</span>
+              <span class="author-block">Tao He<sup>2</sup>,</span>
+              <span class="author-block">Pai Peng<sup>2</sup>,</span>
+              <span class="author-block">Jianbing Shen<sup>1,*</sup></span>
+            </span>
+          </p>
+          <p class="affiliations">
+            <span class="author-block"><sup>1</sup>SKL-IOTSC, CIS, University of Macau</span>
+            <span class="author-block"><sup>2</sup>COWAROBOT Co. Ltd.</span>
+          </p>
+          <p class="author-notes"><sup>*</sup>Corresponding author</p>
+        </section>
+
+        <section id="overview" class="report-section">
+          <h2>Overview</h2>
+          <p>A small camera calibration error can project a car onto a 3D cell that belongs to a tree. If the model learns from that mismatch, it can associate the wrong image features with the car. CausalOcc trains the model to connect each 3D prediction to image regions that show the same object class.</p>
+        </section>
+
+        <section id="method" class="report-section">
+          <h2>Method</h2>
+          <p>The semantic causality-aware transformation (SCAT) learns how to map groups of image features into 3D space. It adjusts for errors in camera pose and fills gaps in the resulting grid with normalized convolution. During training, a causal loss guides the gradients from the 3D grid back to the image features that support each prediction.</p>
+          <p><a class="paper-source" href="https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.html" target="_blank" rel="noopener noreferrer">ICCV 2025 proceedings <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5.5 5H15v9.5"/></svg></a></p>
+        </section>
+
+        <section id="results" class="report-section">
+          <h2>Results</h2>
+          <p>On Occ3D-nuScenes, adding SCAT and the causal loss raised mean intersection over union (mIoU) from 37.1 to 38.3 for BEVDetOcc and from 40.1 to 40.9 for ALOcc. Each model used a ResNet-50 backbone and a single frame from each camera at 256 × 704 pixels.</p>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Single-frame occupancy prediction on Occ3D-nuScenes">
+            <table aria-label="Single-frame occupancy prediction on Occ3D-nuScenes">
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">mIoU ↑</th><th scope="col">mIoU<sub>D</sub> ↑</th><th scope="col">IoU ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">BEVDetOcc</th><td>37.1</td><td>30.2</td><td>70.4</td></tr>
+                <tr class="ours-row"><th scope="row">BEVDetOcc†</th><td>38.3</td><td>31.5</td><td>71.2</td></tr>
+                <tr><th scope="row">ALOcc</th><td>40.1</td><td>34.3</td><td>70.2</td></tr>
+                <tr class="ours-row"><th scope="row">ALOcc†</th><td>40.9</td><td>35.5</td><td>70.7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The dagger (†) marks models trained with SCAT and the causal loss. The mIoU<sub>D</sub> column covers the eight dynamic object classes. IoU measures the overlap between predicted and labeled occupied space. <a class="paper-source" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.pdf#page=8" target="_blank" rel="noopener noreferrer">Table 3 in the paper</a></p>
+          <figure class="paper-figure medium">
+            <a class="figure-link" href="../static/images/causalocc_layercam.png" aria-label="Enlarge the CausalOcc results">
+              <img src="../static/images/causalocc_layercam.png" width="1428" height="1104" alt="LayerCAM heatmaps for traffic cones, a pedestrian and cars with and without CausalOcc" loading="lazy" decoding="async">
+              <span class="expand"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+            </a>
+            <figcaption>The heatmaps show which image regions contribute to predictions for traffic cones, pedestrians and cars. Each row compares BEVDet on the left with the same model using SCAT on the right. See the architecture in <a class="paper-source" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.pdf#page=4" target="_blank" rel="noopener noreferrer">Figure 3</a> and the heatmaps in <a class="paper-source" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.pdf#page=7" target="_blank" rel="noopener noreferrer">Figure 6</a> of the paper.</figcaption>
+          </figure>
+        </section>
+
+        <section id="BibTeX" class="report-section">
+          <div class="citation-heading">
+            <h2>BibTeX</h2>
+            <button class="copy-citation" type="button" hidden>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 6.5h8.8c.7 0 1.2.5 1.2 1.2v8.6c0 .7-.5 1.2-1.2 1.2H7.5c-.7 0-1.2-.5-1.2-1.2V7.7c0-.7.5-1.2 1.2-1.2ZM13.5 3.7c0-.7-.5-1.2-1.2-1.2H3.7c-.7 0-1.2.5-1.2 1.2v8.6c0 .7.5 1.2 1.2 1.2"/></svg> <span aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <pre tabindex="0"><code id="bibtex-code">@inproceedings{Chen_2025_ICCV,
+  title={Semantic Causality-Aware Vision-Based 3D Occupancy Prediction},
+  author={Chen, Dubing and Zheng, Huan and Zhou, Yucheng and Li, Xianfei and Liao, Wenlong and He, Tao and Peng, Pai and Shen, Jianbing},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  month={October},
+  pages={24878--24888},
+  year={2025},
+  url={https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Semantic_Causality-Aware_Vision-Based_3D_Occupancy_Prediction_ICCV_2025_paper.html}
+}</code></pre>
+        </section>
+        <a class="other-project" href="../GDFusion/" rel="next">
+          <span>Next paper</span>
+          <strong>GDFusion <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10h15m-6-6 6 6-6 6"/></svg></strong>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="viewer" aria-labelledby="viewer-caption">
+    <div class="viewer-controls">
+      <button type="button" aria-label="Zoom out" data-zoom="out"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14"/></svg></button>
+      <button type="button" aria-label="Zoom in" data-zoom="in"><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M3 10h14"/></svg></button>
+      <button type="button" aria-label="Close figure" data-close autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="Enlarged figure" role="region"></div>
+    <p id="viewer-caption"></p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="https://www.cowarobot.com/"><img src="../static/images/cowa.svg" alt="" width="27" height="24"> COOWA</a>
+      <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17.5v-15m-6.5 6.5L10 2.5 16.5 9"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
